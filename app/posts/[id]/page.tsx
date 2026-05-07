@@ -49,22 +49,16 @@ export default async function PostPage({ params }: Props) {
             <div className="mt-8 rounded-xl border bg-white p-6 shadow-sm">
                 <div className="mt-6 text-[15px] leading-7 text-zinc-700">
                     {post.content.split('\n\n').map((paragraph, index) => (
-                            <div key={index} className="mb-6">
-                                {paragraph.split('\n').map((line, lineIndex) => (
-                                    <div key={lineIndex} className="whitespace-pre-wrap break-words">
-                                        {line.split(/(https?:\/\/[^\s]+)/g).map((part, i) => {
-                                            const isLink = /^https?:\/\/[^\s]+$/.test(part)
-
-                                            return isLink ? (
-                                                <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="text-blue-600 underline hover:text-blue-700">
-                                                    {part}
-                                                </a>
-                                            ) : ( part )
-                                        })}
-                                    </div>
-                                ))}
-                            </div>
-                        ))}
+                        <div key={index} className="mb-6">
+                            {paragraph.split('\n').map((line, lineIndex) => (
+                                <div key={lineIndex} className="whitespace-pre-wrap break-words">
+                                    {<div key={lineIndex} className="whitespace-pre-wrap break-words">
+                                        {line}
+                                    </div>}
+                                </div>
+                            ))}
+                        </div>
+                    ))}
                 </div>
             </div>
             <section className="mt-10 rounded-2xl border bg-zinc-50 p-6 shadow-sm">
